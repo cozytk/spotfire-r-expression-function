@@ -1,0 +1,78 @@
+title: Spotfire R 표현식 함수 교안
+description: Spotfire 표현식 언어에 없는 계산을 TERR(R) 표현식 함수로 직접 만들어 쓰는 방법과 검증된 예제 모음
+lang: ko
+
+# GitHub Pages 기본 빌더(Deploy from a branch)와 Actions 빌드 양쪽에서 동작하도록 remote_theme 사용
+remote_theme: just-the-docs/just-the-docs
+url: ""
+baseurl: "/spotfire-r-expression-function"
+permalink: pretty
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# ---- just-the-docs 설정 -------------------------------------------------
+color_scheme: light
+search_enabled: true
+search:
+  heading_level: 3
+  previews: 2
+  preview_words_before: 5
+  preview_words_after: 10
+  tokenizer_separator: /[\s/]+/
+  rel_url: true
+  button: false
+
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "맨 위로"
+
+aux_links:
+  "GitHub 저장소":
+    - "https://github.com/cozytk/spotfire-r-expression-function"
+aux_links_new_tab: true
+
+nav_external_links:
+  - title: 예제 스크립트 내려받기
+    url: https://github.com/cozytk/spotfire-r-expression-function/tree/main/examples
+    hide_icon: false
+
+footer_content: >-
+  Spotfire 표현식 함수(TERR) 교육용 자료 ·
+  데이터는 전부 교육용으로 생성한 가상 데이터입니다.
+
+last_edit_timestamp: false
+gh_edit_link: true
+gh_edit_link_text: "GitHub에서 이 페이지 수정"
+gh_edit_repository: "https://github.com/cozytk/spotfire-r-expression-function"
+gh_edit_branch: "main"
+gh_edit_source: docs
+gh_edit_view_mode: "tree"
+
+callouts_level: loud
+callouts:
+  주의:
+    title: 주의
+    color: red
+  팁:
+    title: 팁
+    color: green
+  참고:
+    title: 참고
+    color: blue
+  확인필요:
+    title: 확인 필요
+    color: yellow
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
