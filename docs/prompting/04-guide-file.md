@@ -16,6 +16,7 @@ nav_order: 4
 - Claude Code — 작업 폴더의 `CLAUDE.md` 에 포함
 - Gemini — Gem 의 지침
 
+아래 `---` 사이의 본문이 **AI 에게 그대로 주는 부분**입니다.
 한 번 요청하고 마는 상황이면 [바로 쓰는 템플릿](https://cozytk.github.io/spotfire-r-expression-function/prompting/02-recipes/) 쪽이 더 짧습니다.
 
 
@@ -27,7 +28,7 @@ nav_order: 4
 
 ````text
 
-## 여기서부터 AI 에게 주는 지침
+## Spotfire 표현식 함수(TERR/R) 작성 지침
 
 당신은 **Spotfire 표현식 함수(Expression function)** 용 TERR(R) 스크립트를 작성합니다.
 아래 실행 환경은 협상 대상이 아닙니다. 일반적인 R 관행보다 우선합니다.
