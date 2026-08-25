@@ -111,6 +111,34 @@ render_index <- function(examples) {
   )
 }
 
+# prompts/ 의 지침 파일을 교안의 '지침 파일' 장으로 옮긴다.
+# 붙여 넣을 본문은 원본에서 그대로 가져오므로 교안과 지침이 어긋날 수 없다.
+render_guide <- function() {
+  src <- file.path(ROOT, "prompts", "spotfire-r-expression-function.md")
+  lines <- readLines(src, encoding = "UTF-8", warn = FALSE)
+
+  # 파일은 (소개) --- (AI 에게 주는 지침) --- (확인 방법) 세 덩어리다
+  sep <- which(trimws(lines) == "---")
+  if (length(sep) < 2) stop("지침 파일의 '---' 구분선이 2개가 아닙니다.")
+
+  intro <- lines[2:(sep[1] - 1)]                       # 첫 줄(제목)은 버린다
+  guide <- lines[(sep[1] + 1):(sep[2] - 1)]
+  tail_ <- lines[(sep[2] + 1):length(lines)]
+
+  paste0(
+    "---\ntitle: 4. 지침 파일 붙여 쓰기\nparent: AI 활용법\nnav_order: 4\n---\n\n",
+    "# 4. 지침 파일 붙여 쓰기\n\n",
+    paste(intro, collapse = "\n"), "\n\n",
+    "[지침 파일 원본 보기](", REPO, "/blob/main/prompts/spotfire-r-expression-function.md)",
+    " · [원문 그대로 내려받기](", REPO,
+    "/raw/main/prompts/spotfire-r-expression-function.md)\n\n",
+    "## 붙여 넣을 본문\n\n",
+    "아래 블록 전체를 복사해 AI 에게 주세요.\n\n",
+    "````text\n", paste(guide, collapse = "\n"), "\n````\n\n",
+    paste(tail_, collapse = "\n"), "\n"
+  )
+}
+
 main <- function() {
   dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
   for (f in list.files(OUT, pattern = "\\.md$", full.names = TRUE)) file.remove(f)
@@ -123,6 +151,10 @@ main <- function() {
   }
   writeLines(render_index(examples), file.path(OUT, "index.md"), useBytes = TRUE)
   cat(sprintf("생성 완료: 예제 페이지 %d개 + 목차 -> %s\n", length(examples), OUT))
+
+  writeLines(render_guide(), file.path(DOCS_DIR, "prompting", "04-guide-file.md"),
+             useBytes = TRUE)
+  cat("생성 완료: 지침 파일 페이지 -> docs/prompting/04-guide-file.md\n")
 }
 
 main()

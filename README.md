@@ -19,6 +19,7 @@ BusinessDays([START_DATE], [DUE_DATE])
 .
 ├── docs/          교안 사이트 (GitHub Pages, Jekyll + just-the-docs)
 ├── examples/      예제 19종 — 설명(.md) + 붙여 넣는 코드(.R)
+├── prompts/       생성형 AI 에게 주는 지침 파일 (붙여 넣어 쓰는 원문)
 ├── data/          실습용 CSV 5종 (교육용 가상 데이터)
 └── scripts/       데이터 생성 / 예제 실행 검증 / 교안 빌드 (전부 R)
 ```
@@ -58,6 +59,18 @@ examples/14_weighted_avg.md    ← 메타데이터 + 교안 본문 ({{CODE}} 자
 `.R` 파일에는 교안용 설명이 섞여 있지 않아 **손대지 않고 복사**할 수 있고,
 교안 페이지의 코드는 항상 `.R` 원본에서 생성되므로 **설명과 코드가 어긋나지 않습니다.**
 
+## AI 에게 주는 지침 파일
+
+[`prompts/spotfire-r-expression-function.md`](prompts/spotfire-r-expression-function.md) 를
+ChatGPT 프로젝트 지침 / Claude 프로젝트 지식 / `CLAUDE.md` 에 넣어 두면,
+그 뒤로는 **"설비별 Cpk 구해줘"** 정도로 짧게 말해도 바로 등록할 수 있는 코드가 나옵니다.
+
+실행 환경(`input1`/`output` 계약, 컬럼 함수 vs 집계 함수), 금지 목록(패키지·`na.omit`·정렬 미복원),
+필수 관용구, 답변 형식, 자체 점검 목록, 그리고 **버전마다 다른 것을 단정하지 않는 규칙**까지 담았습니다.
+
+교안 사이트에서 바로 복사하려면 →
+[지침 파일 붙여 쓰기](https://cozytk.github.io/spotfire-r-expression-function/prompting/04-guide-file/)
+
 ## 개발자용: 로컬에서 실행하기
 
 R 만 있으면 됩니다. 패키지는 필요 없습니다.
@@ -66,7 +79,7 @@ R 만 있으면 됩니다. 패키지는 필요 없습니다.
 Rscript scripts/make_datasets.R      # 실습 데이터 생성 (시드 고정)
 Rscript scripts/run_examples.R       # 예제 19종 전체 실행 검증
 Rscript scripts/run_examples.R 12    # 12번만 실행
-Rscript scripts/build_docs.R         # examples/ → docs/examples/ 페이지 생성
+Rscript scripts/build_docs.R         # examples/ → docs/examples/, prompts/ → 지침 페이지 생성
 ```
 
 `run_examples.R` 은 Spotfire 의 실행 방식을 흉내 냅니다.
